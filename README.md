@@ -108,3 +108,27 @@ python scripts/generate_reports.py
 Or open the notebooks directly in **VS Code** using the Jupyter extension, run all cells, and then run `python scripts/generate_reports.py` from the repository root terminal.
 
 > **Note:** `scripts/generate_reports.py` calculates all statistics, tables, KPIs, validation metrics, and feature importances directly from `data/bicycle_counts.csv`, verifies element-by-element parity with `predictions/forecast.csv`, and embeds the saved charts from `reports/figures/`. No LLM API or external network call is used.
+
+---
+
+## Optional Stretch Task — Hourly Forecasting (168 Hours, Dec 1–7, 2026)
+
+Kept strictly separate from Tasks 1 & 2 (existing `predictions/forecast.csv` and both main-task PDF reports are **unchanged**):
+
+- **Notebook:** `notebooks/stretch_hourly_forecasting.ipynb`
+- **Predictions CSV:** `predictions/hourly_forecast.csv` (`168` hourly rows: `2026-12-01 00:00` – `2026-12-07 23:00`)
+- **Report PDF:** `reports/stretch_hourly_forecasting_report.pdf` (2-page dynamic ReportLab report)
+- **Generator Script:** `scripts/generate_stretch_report.py` (no LLM API; verifies exact parity with `hourly_forecast.csv`)
+- **Hourly Figures:** `reports/figures/stretch_*.png` (`4` charts)
+
+**Key Results (`13 × 168h` chronological walk-forward CV, `Dec 2025 – Nov 2026`, `n = 2,184` observed hours):**
+- **Hourly Random Forest (`365d`):** **MAE `28.21` / RMSE `48.81`** (`-27.0%` MAE / `-25.8%` RMSE vs. Hourly Seasonal Naive `lag_168`: `38.63` / `65.81`).
+- **4-Week Same-DOW-Hour Median:** **MAE `28.83` / RMSE `48.62`** (essentially ties RF on RMSE and slightly leads on the single `Dec 1–7, 2025` post-Thanksgiving week: `11.64` vs. `12.01`).
+- **Cross-check vs. Task 2 Daily Forecast:** Hourly Seasonal Naive sums to **`10,772`** (exact match with Task 2 `lag_7`); Hourly RF sums to **`15,790`** (`+10.6%` vs. Task 2 daily RF `14,282`).
+
+To reproduce the optional stretch task from the repository root:
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace notebooks/stretch_hourly_forecasting.ipynb
+python scripts/generate_stretch_report.py
+```
